@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Reservar – MatchArena</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="sub">
+    <header class="pagebar">
+        <nav><span>Reservas · 2026</span><span><a href="index.html">Início</a><a href="quadras.html">Quadras</a><a href="reservar.html" class="on">Reservar</a><a href="admin.html">Admin</a></span></nav>
+    </header>
+
+    <section class="book" id="reservar">
+        <h2>RESERVE SEU HORÁRIO</h2>
+        <div class="form">
+            <div><label for="c">Quadra</label><select id="c"></select></div>
+            <div><label for="d">Data</label><input type="date" id="d"></div>
+            <div><label for="n">Seu nome</label><input id="n" placeholder="Nome"></div>
+        </div>
+        <div class="slots" id="slots"></div>
+        <button class="go" id="go">Confirmar reserva</button>
+        <div id="msg"></div>
+        <h2 style="margin-top:50px;font-size:34px">MINHAS RESERVAS</h2>
+        <ul id="list"></ul>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

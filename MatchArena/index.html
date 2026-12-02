@@ -1,133 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-br" data-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MatchArena</title>
+<html lang="pt-BR">
 
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MatchArena – Reservas de quadras</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header>
-        <button id="btn-tema">Alternar sobrevivência (Tema)</button>
-        <h1>MatchArena</h1>
-        
-        <p>Encontre, reserve e entre em jogo.</p>
-
-        <nav>
-            <ul>
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#reserve">Reserve aqui</a></li>
-                <li><a href="#cadastro">Sobre nós</a></li>
-            </ul>
-        </nav>
-
+    <header class="hero bg" id="hero">
+        <nav><span>Reservas · 2026</span><span><a href="index.html" class="on">Início</a><a href="quadras.html">Quadras</a><a href="reservar.html">Reservar</a><a href="admin.html">Admin</a></span></nav>
+        <h1>MATCHARENA</h1>
+        <div class="stage" id="stage"></div>
+        <a class="cta" href="reservar.html">Reservar quadra →</a>
     </header>
-
-    <main>
-
-        <section id="boas-vindas">
-
-            <h2>Nossos espaços</h2>
-
-            <figure>
-
-                <img src="https://cdn.pixabay.com/photo/2014/11/07/21/35/zombie-521243_1280.png" alt="Casal de zumbis felizes" id="img1">
-                <figcaption>Futal</figcaption>
-
-            </figure>
-        </section>
-
-        <section id="reserve">
-
-            <h2>Qual o esporte da vez?</h2>
-            <ol>
-                <li>Encontrar <strong>quadras</strong></li>
-                <li>Horários <strong>disponíveis</strong></li>
-            </ol>
-
-            <aside>
-
-                <h3>Dica do cupido Zumbi</h3>
-
-            </aside>
-
-        <section id="faq">
-
-            <details>
-                <summary>Zumbis veganos são aceitos?</summary>
-                <p>Sim</p>
-            </details>
-
-        </section>
-
-        <section id="planos">
-
-            <table>
-                <caption>Valores</caption>
-
-                <thead>
-                    <tr>
-                        <th>Futsal</th>
-                        <th>Vôlei de areia</th>
-                        <th>Futebol society</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>R$130 a hora</td>
-                        <td>R$120 a hora</td>
-                        <td>R$115 a hora</td>
-                    </tr>
-
-                    <tr>
-                        <td>2 horas por R$215</td>
-                        <td>2 horas por R$220</td>
-                        <td>2 horas por R$220</td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </section>
-
-        <section id="cadastro">
-
-            <form action="#" method="POST"></form>
-            <fieldset>
-                <legend>Seus dados mortais</legend>
-            </fieldset>
-
-            <label>
-                <input type="text" id="nome" name="nome">
-                <label for="email">Email de contato</label>
-                <input type="email" id="email" name="email">
-            </label>
-
-            <p>Escolha sua dieta principal:</p>
-
-<input type="radio" id="miolos" name="dieta" value="miolos">
-<label for="miolos">Miolos</label>
-
-<br>
-
-<input type="radio" id="musculos" name="dieta" value="musculos">
-<label for="musculos">Músculos</label>
-
-<br>
-
-<input type="radio" id="ambos" name="dieta" value="ambos">
-<label for="ambos">Ambos</label>
-        
-
-<input type="checkbox" id="termos" name="termos" value="aceito">
-<label for="termos">Aceito os termos de sobrevivência</label>
-
-
-<button type="submit">Iniciar Sobrevivência</button>
-        </section>
-    </main>
 
     <script src="script.js"></script>
 </body>
+
 </html>
