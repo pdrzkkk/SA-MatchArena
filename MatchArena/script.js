@@ -1,7 +1,19 @@
+/* =====================================================
+   ONDE ESTÁ CADA ANIMAÇÃO (use Ctrl+F e procure "ANIMAÇÃO"):
+   1. Cards da tela inicial entrando voando -> função renderHero
+   2. Linhas da quadra se desenhando        -> função renderHero
+   3. Bola pulando e flutuando              -> funções renderHero e ball
+   4. Cards mexendo com o mouse             -> depois da função renderAll
+   5. Lista de quadras aparecendo           -> função renderCourts
+   O movimento de verdade está no style.css.
+   Aqui no JS só criamos os elementos que se mexem.
+   ===================================================== */
+// HORÁRIOS: manhã, tarde e noite
 const M = [8, 9, 10, 11],
   T = [14, 15, 16, 17],
   N = [19, 20, 21, 22],
   E = [];
+// QUADRAS: lista das quadras que já vêm prontas
 const DEF = [
   {
     id: "futsal",
@@ -44,7 +56,9 @@ const DEF = [
     s: [M, E, E, E, E, E, M],
   },
 ];
+// Cor de cada tipo de quadra
 const COR = { futsal: "#f2f2f2", volei: "#ffd23f", basq: "#ff8a3d" };
+// FERRAMENTAS: funções pequenas usadas no resto do código
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const $ = (id) => document.getElementById(id);
 // Associa um evento só se o elemento existir na página atual
@@ -67,6 +81,7 @@ const LS = (k, v) => {
     return null;
   }
 };
+// VARIÁVEIS: guardam as quadras, as reservas e se está logado
 let C = clone(DEF),
   res = [],
   DB = null,
@@ -79,6 +94,7 @@ let C = clone(DEF),
   AUTH = false,
   CRED = null,
   fails = 0;
+// TEXTO: transforma os dias em "seg–sex"
 function dias(a) {
   const n = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
     j = a.join();
@@ -87,6 +103,7 @@ function dias(a) {
   if (j === "0,6") return "sáb e dom";
   return a.map((i) => n[i]).join(", ");
 }
+// TEXTO: monta "Manhã · seg–sex"
 function resumo(c) {
   const out = [];
   [
@@ -104,15 +121,19 @@ const cn = (id) =>
   (C.find((x) => x.id === id) || { nome: "Quadra removida" }).nome;
 
 /* ---------- Bolas 3D (desenhadas pixel a pixel) ---------- */
+// BOLAS: guarda as bolas já desenhadas
 var _bc = {};
+// ANIMAÇÃO: bola flutuando (o movimento está no style.css)
 function ball(c) {
   if (!_bc[c.id]) _bc[c.id] = drawBall(c);
   return `<img class="ball" alt="${c.nome}" src="${_bc[c.id]}">`;
 }
+// BOLAS: ajuda a fazer a textura
 function hsh(x, y) {
   const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
   return h - Math.floor(h);
 }
+// BOLAS: textura da bola de basquete
 function pebble(u, v) {
   const cs = 0.085,
     gx = u / cs,
@@ -130,6 +151,7 @@ function pebble(u, v) {
   let h = Math.max(0, 1 - b / 0.6);
   return h * h * (3 - 2 * h);
 }
+// BOLAS: desenha a bola pixel por pixel
 function drawBall(c) {
   const S = 380,
     cv = document.createElement("canvas");
@@ -206,6 +228,7 @@ function drawBall(c) {
         ks = 0.3,
         seam = 0,
         ao = 1;
+      // Bola de basquete
       if (T === "basq") {
         const k = rr < 1e-4 ? 1.57 : Math.asin(Math.min(1, rr)) / rr,
           hf = (X, Y) => pebble(X * k, Y * k),
@@ -229,6 +252,7 @@ function drawBall(c) {
         ks = 0.22;
         ao = 1 - 0.25 * seam;
       } else if (T === "futsal") {
+        // Bola de futsal
         let dp = -2,
           d1 = -2,
           d2 = -2;
@@ -257,6 +281,7 @@ function drawBall(c) {
         ks = 0.55;
         ao = 1 - 0.3 * seam;
       } else {
+        // Bola de vôlei
         const ph = Math.atan2(y, x),
           th = Math.acos(Math.min(1, z)),
           t = (ph * 6) / (2 * Math.PI) + 1.4 * th,
@@ -278,6 +303,7 @@ function drawBall(c) {
         ks = 0.5;
         ao = 1 - 0.3 * seam;
       }
+      // BOLAS: luz e brilho
       const dif = Math.min(1, Math.max(0, (dot(n, L) + 0.15) / 1.15)),
         bn = Math.max(0, dot(n, [0.55, 0.6, 0.35])) * 0.14,
         sp = Math.pow(Math.max(0, dot(n, Hh)), sh) * ks * (1 - seam * 0.9),
@@ -298,6 +324,7 @@ function drawBall(c) {
 }
 
 /* ---------- Tela inicial e lista de quadras ---------- */
+// ANIMAÇÃO: monta os 3 cards da tela inicial
 function renderHero() {
   if (!$("stage")) return;
   const P = [
@@ -307,6 +334,7 @@ function renderHero() {
     ],
     cs = C.slice(0, 3),
     ix = cs.length === 1 ? [1] : cs.length === 2 ? [0, 2] : [0, 1, 2];
+  // ANIMAÇÃO: o card entra voando, as linhas se desenham e a bola pula (o movimento está no style.css)
   $("stage").innerHTML = cs
     .map((c, i) => {
       const p = P[ix[i]],
@@ -316,6 +344,7 @@ function renderHero() {
     .join("");
 }
 var courtsSig = "";
+// ANIMAÇÃO: lista de quadras aparecendo uma por uma
 function renderCourts() {
   if (!$("courts")) return;
   const html = C.map(
@@ -329,6 +358,7 @@ function renderCourts() {
   courtsSig = html;
   $("courts").innerHTML = html;
 }
+// RESERVA: lista de quadras para escolher
 function renderSel() {
   if (!$("c")) return;
   const v = $("c").value;
@@ -337,6 +367,7 @@ function renderSel() {
   ).join("");
   if (C.some((c) => c.id === v)) $("c").value = v;
 }
+// Atualiza todas as telas
 function renderAll() {
   const sg = JSON.stringify(C.slice(0, 3));
   if (sg !== heroSig) {
@@ -350,6 +381,7 @@ function renderAll() {
   renderAdmin();
 }
 
+// ANIMAÇÃO: cards da tela inicial mexem junto com o mouse
 const hero = $("hero");
 hero?.addEventListener("pointermove", (e) => {
   const r = hero.getBoundingClientRect(),
@@ -370,11 +402,13 @@ if ($("d")) {
   $("d").min = today;
   $("d").value = today;
 }
+// RESERVA: pega os horários do dia
 const slotsFor = (c, d) =>
   (c.s[new Date(d + "T12:00:00").getDay()] || []).slice().sort((a, b) => a - b);
 const msg = (t) => {
   if ($("msg")) $("msg").textContent = t;
 };
+// RESERVA: mostra os botões de horário
 function render() {
   if (!$("slots")) return;
   const c = C.find((x) => x.id === $("c").value),
@@ -394,6 +428,7 @@ function render() {
         .join("")
     : "<span>Sem horários para esta quadra neste dia.</span>";
 }
+// RESERVA: clicar num horário
 bind("slots", "onclick", (e) => {
   const b = e.target.closest(".slot");
   if (!b || b.disabled) return;
@@ -403,6 +438,7 @@ bind("slots", "onclick", (e) => {
 });
 bind("c", "onchange", render);
 bind("d", "onchange", render);
+// RESERVA: botão Confirmar reserva
 bind("go", "onclick", async () => {
   const n = $("n").value.trim().slice(0, 60);
   if (!n) return msg("Informe seu nome.");
@@ -432,6 +468,7 @@ bind("go", "onclick", async () => {
   render();
   renderAdmin();
 });
+// RESERVA: mostra Minhas reservas
 function list() {
   if (!$("list")) return;
   const mine = res
@@ -446,6 +483,7 @@ function list() {
         .join("")
     : "<li>Nenhuma reserva neste aparelho.</li>";
 }
+// RESERVA: cancelar reserva
 async function delRes(k) {
   try {
     if (DB) await DB.doc("reservas/" + k).delete();
@@ -466,9 +504,11 @@ bind("list", "onclick", (e) => {
 });
 
 /* ---------- Painel do administrador ---------- */
+// ADMIN: painel do administrador
 const amsg = (t) => {
   if ($("amsg")) $("amsg").textContent = t;
 };
+// ADMIN: lê os horários digitados
 const parseH = (v) =>
   [
     ...new Set(
@@ -479,6 +519,7 @@ const parseH = (v) =>
         .filter((n) => n < 24),
     ),
   ].sort((a, b) => a - b);
+// ADMIN: formulário de login
 function authForm() {
   if (!CRED)
     return ADMIN
@@ -486,6 +527,7 @@ function authForm() {
       : `<p class="hint">O login do administrador ainda não foi criado. Só o dono da página pode criá-lo.</p>`;
   return `<form id="lf" class="ar"><input id="lu" placeholder="Usuário" autocomplete="username" maxlength="30"><input id="lp" type="password" placeholder="Senha" autocomplete="current-password"><button class="go">Entrar</button></form>`;
 }
+// ADMIN: tela para editar as quadras
 function renderAdmin() {
   if (!$("admin")) return;
   $("admin").hidden = !OPEN;
@@ -508,6 +550,7 @@ function renderAdmin() {
     `<div class="ar"><button class="go" id="save">Salvar alterações</button><button class="x" id="rst">Restaurar padrão</button></div>` +
     `<h3>Alterar senha</h3><form id="pf" class="ar"><input id="np" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="np2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"><button class="x">Alterar senha</button></form><h3>Todas as reservas (${all.length})</h3><ul>${all.length ? all.map((r) => `<li><span>${esc(cn(r.c))} · ${esc(r.d).split("-").reverse().join("/")} · ${String(r.h).padStart(2, "0")}:00 · ${esc(r.n)}</span><button data-ak="${esc(r.k)}">cancelar</button></li>`).join("") : "<li>Nenhuma reserva.</li>"}</ul>`;
 }
+// ADMIN: lê o que foi digitado
 function readForm() {
   document.querySelectorAll("#admbox .ac").forEach((box) => {
     const c = C[+box.dataset.i];
@@ -518,6 +561,7 @@ function readForm() {
     });
   });
 }
+// ADMIN: salva as quadras
 async function saveCourts() {
   C.forEach((c, i) => (c.ord = i));
   try {
@@ -545,6 +589,7 @@ async function saveCourts() {
   }
   return true;
 }
+// ADMIN: botões Excluir, Adicionar, Salvar e Restaurar
 bind("admbox", "onclick", async (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -609,6 +654,7 @@ bind("admbox", "onclick", async (e) => {
 });
 
 /* ---------- Login do administrador ---------- */
+// LOGIN: embaralha a senha para não ficar salva como texto
 async function hashPw(pw, salt) {
   const en = new TextEncoder(),
     k = await crypto.subtle.importKey("raw", en.encode(pw), "PBKDF2", false, [
@@ -628,6 +674,7 @@ async function hashPw(pw, salt) {
     .map((x) => x.toString(16).padStart(2, "0"))
     .join("");
 }
+// LOGIN: salva usuário e senha
 async function putCred(u, pw) {
   const salt = [...crypto.getRandomValues(new Uint8Array(16))]
       .map((x) => x.toString(16).padStart(2, "0"))
@@ -637,6 +684,7 @@ async function putCred(u, pw) {
   else LS("ma_cred", c);
   CRED = c;
 }
+// LOGIN: botão Entrar, criar login e trocar senha
 bind("admbox", "onsubmit", async (e) => {
   e.preventDefault();
   const id = e.target.id;
@@ -676,6 +724,7 @@ bind("admbox", "onsubmit", async (e) => {
   }
 });
 
+// INÍCIO: o que roda quando a página abre
 /* ---------- Inicialização ---------- */
 renderAll();
 (async () => {
@@ -691,6 +740,7 @@ renderAll();
       DB = await claude.use("db");
     }
   } catch (e) {}
+  // Se tem banco de dados: busca os dados de lá
   if (DB) {
     DB.collection("courts").onSnapshot(
       (s) => {
@@ -736,6 +786,7 @@ renderAll();
       },
       () => {},
     );
+  // Se não tem: busca os dados salvos no navegador
   } else {
     ADMIN = true;
     CRED = LS("ma_cred");
