@@ -20,7 +20,8 @@
         <div class="form">
             <div><label for="c">Quadra</label><select id="c"></select></div>
             <div><label for="d">Data</label><input type="date" id="d"></div>
-            <div><label for="n">Seu nome</label><input id="n" placeholder="Nome"></div>
+            <div><label for="n">Nome completo</label><input id="n" placeholder="Nome completo" autocomplete="name" maxlength="60"></div>
+            <div><label for="t">Telefone de contato</label><input id="t" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" maxlength="15"></div>
         </div>
         <div class="slots" id="slots"></div>
         <button class="go" id="go">Confirmar reserva</button>

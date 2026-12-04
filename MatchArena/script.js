@@ -436,17 +436,35 @@ bind("slots", "onclick", (e) => {
   b.classList.add("on");
   sel = +b.dataset.h;
 });
+// RESERVA: máscara do telefone, formata enquanto a pessoa digita
+bind("t", "oninput", (e) => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = d.length > 10
+    ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+    : d.length > 6
+      ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
+      : d.length > 2
+        ? `(${d.slice(0, 2)}) ${d.slice(2)}`
+        : d;
+});
 bind("c", "onchange", render);
 bind("d", "onchange", render);
 // RESERVA: botão Confirmar reserva
 bind("go", "onclick", async () => {
   const n = $("n").value.trim().slice(0, 60);
-  if (!n) return msg("Informe seu nome.");
+  // Pega o telefone e conta só os números (precisa de DDD + número)
+  const tel = $("t").value.trim(),
+    dig = tel.replace(/\D/g, "");
+  // Nome completo = pelo menos nome e sobrenome
+  if (n.split(/\s+/).length < 2)
+    return msg("Informe seu nome completo (nome e sobrenome).");
+  if (dig.length < 10)
+    return msg("Informe um telefone de contato com DDD.");
   if (sel === null) return msg("Escolha um horário.");
   const c = $("c").value,
     d = $("d").value,
     k = c + "_" + d + "_" + sel,
-    r = { c, d, h: sel, n, u: ME };
+    r = { c, d, h: sel, n, t: tel, u: ME };
   if (res.some((x) => x.k === k)) return msg("Esse horário já foi reservado.");
   try {
     if (DB) {
@@ -478,7 +496,7 @@ function list() {
     ? mine
         .map(
           (r) =>
-            `<li><span>${esc(cn(r.c))} · ${esc(r.d).split("-").reverse().join("/")} · ${String(r.h).padStart(2, "0")}:00 · ${esc(r.n)}</span><button data-k="${esc(r.k)}">cancelar</button></li>`,
+            `<li><span>${esc(cn(r.c))} · ${esc(r.d).split("-").reverse().join("/")} · ${String(r.h).padStart(2, "0")}:00 · ${esc(r.n)}${r.t ? " · " + esc(r.t) : ""}</span><button data-k="${esc(r.k)}">cancelar</button></li>`,
         )
         .join("")
     : "<li>Nenhuma reserva neste aparelho.</li>";
@@ -548,7 +566,7 @@ function renderAdmin() {
     ).join("") +
     `<div class="ar"><input id="nn" placeholder="Nome da nova quadra" maxlength="30"><select id="nt"><option value="futsal">Futsal</option><option value="volei">Vôlei / areia</option><option value="basq">Basquete</option></select><button class="x" id="add">Adicionar quadra</button></div>` +
     `<div class="ar"><button class="go" id="save">Salvar alterações</button><button class="x" id="rst">Restaurar padrão</button></div>` +
-    `<h3>Alterar senha</h3><form id="pf" class="ar"><input id="np" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="np2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"><button class="x">Alterar senha</button></form><h3>Todas as reservas (${all.length})</h3><ul>${all.length ? all.map((r) => `<li><span>${esc(cn(r.c))} · ${esc(r.d).split("-").reverse().join("/")} · ${String(r.h).padStart(2, "0")}:00 · ${esc(r.n)}</span><button data-ak="${esc(r.k)}">cancelar</button></li>`).join("") : "<li>Nenhuma reserva.</li>"}</ul>`;
+    `<h3>Alterar senha</h3><form id="pf" class="ar"><input id="np" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="np2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"><button class="x">Alterar senha</button></form><h3>Todas as reservas (${all.length})</h3><ul>${all.length ? all.map((r) => `<li><span>${esc(cn(r.c))} · ${esc(r.d).split("-").reverse().join("/")} · ${String(r.h).padStart(2, "0")}:00 · ${esc(r.n)}${r.t ? " · " + esc(r.t) : ""}</span><button data-ak="${esc(r.k)}">cancelar</button></li>`).join("") : "<li>Nenhuma reserva.</li>"}</ul>`;
 }
 // ADMIN: lê o que foi digitado
 function readForm() {
