@@ -1,13 +1,8 @@
-/* =====================================================
-   ONDE ESTÁ CADA ANIMAÇÃO (use Ctrl+F e procure "ANIMAÇÃO"):
-   1. Cards da tela inicial entrando voando -> função renderHero
+/* 1. Cards da tela inicial entrando voando -> função renderHero
    2. Linhas da quadra se desenhando        -> função renderHero
    3. Bola pulando e flutuando              -> funções renderHero e ball
    4. Cards mexendo com o mouse             -> depois da função renderAll
-   5. Lista de quadras aparecendo           -> função renderCourts
-   O movimento de verdade está no style.css.
-   Aqui no JS só criamos os elementos que se mexem.
-   ===================================================== */
+   5. Lista de quadras aparecendo           -> função renderCourts */
 // HORÁRIOS: manhã, tarde e noite
 const M = [8, 9, 10, 11],
   T = [14, 15, 16, 17],
